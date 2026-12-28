@@ -11,6 +11,7 @@ use App\Http\Controllers\Modules\Reader\ReaderController;
 use App\Http\Controllers\Modules\Reader\ReaderFileController;
 use App\Http\Controllers\Modules\ReadingSession\ReadingSessionController;
 use App\Http\Controllers\Modules\Retention\RetentionController;
+use App\Http\Controllers\Modules\Scriptorium\ScriptoriumCatalogController;
 use App\Http\Controllers\Modules\Search\GlobalSearchController;
 use App\Http\Controllers\Modules\Social\SocialController;
 use App\Http\Controllers\Modules\Tags\TagController;
@@ -79,6 +80,17 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::prefix('ai')->group(function () {
         Route::post('chat/{userBook}', [AiChatController::class, 'chat']);
+    });
+
+    Route::prefix('scriptorium')->group(function () {
+        Route::get('catalogo', [ScriptoriumCatalogController::class, 'catalogo']);
+        Route::post('catalogo/{book}/estante', [ScriptoriumCatalogController::class, 'adicionarEstante']);
+        Route::delete('catalogo/{book}/estante', [ScriptoriumCatalogController::class, 'removerEstante']);
+        Route::get('novidades', [ScriptoriumCatalogController::class, 'novidades']);
+        Route::post('novidades/lidas', [ScriptoriumCatalogController::class, 'marcarNovidadesLidas']);
+        Route::get('leitor/{userBook}/capitulos', [ScriptoriumCatalogController::class, 'capitulos']);
+        Route::get('leitor/{userBook}/capitulos/{numero}', [ScriptoriumCatalogController::class, 'capitulo'])
+            ->whereNumber('numero');
     });
 
     Route::get('achievements', [AchievementController::class, 'index']);

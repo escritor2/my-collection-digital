@@ -63,7 +63,7 @@ class ReaderController extends Controller
         $userBook = $this->requireUserBook($userBookId);
 
         $validated = $request->validate([
-            'format' => ['required', Rule::in(['pdf', 'epub'])],
+            'format' => ['required', Rule::in(['pdf', 'epub', 'chapter'])],
             'locator' => ['required', 'array'],
             'percentage' => ['nullable', 'numeric', 'min:0', 'max:100'],
             'pages_read_increment' => ['nullable', 'integer', 'min:0'],
