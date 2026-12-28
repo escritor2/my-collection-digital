@@ -29,10 +29,18 @@ class Book extends Model
         'pdf_link',
         'epub_link',
         'created_by',
+        'source',
+        'scriptorium_book_id',
+        'scriptorium_author_id',
+        'chapters_count',
+        'scriptorium_updated_at',
+        'removed_at',
     ];
 
     protected $casts = [
         'categories' => 'array',
+        'scriptorium_updated_at' => 'datetime',
+        'removed_at' => 'datetime',
     ];
 
     public function creator(): BelongsTo
@@ -43,6 +51,11 @@ class Book extends Model
     public function userBooks(): HasMany
     {
         return $this->hasMany(UserBook::class);
+    }
+
+    public function syncedChapters(): HasMany
+    {
+        return $this->hasMany(SyncedChapter::class)->orderBy('number');
     }
 
     public function reviews(): HasMany
