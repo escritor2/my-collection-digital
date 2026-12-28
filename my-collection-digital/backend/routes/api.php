@@ -11,7 +11,9 @@ use App\Http\Controllers\Modules\Reader\ReaderController;
 use App\Http\Controllers\Modules\Reader\ReaderFileController;
 use App\Http\Controllers\Modules\ReadingSession\ReadingSessionController;
 use App\Http\Controllers\Modules\Retention\RetentionController;
+use App\Http\Controllers\Modules\Scriptorium\ChapterAiController;
 use App\Http\Controllers\Modules\Scriptorium\ScriptoriumCatalogController;
+use App\Http\Controllers\Modules\Scriptorium\ScriptoriumLinkController;
 use App\Http\Controllers\Modules\Search\GlobalSearchController;
 use App\Http\Controllers\Modules\Social\SocialController;
 use App\Http\Controllers\Modules\Tags\TagController;
@@ -21,6 +23,10 @@ use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Controllers\Settings\SecurityController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
+// Callback servidor-servidor do Scriptorium (chave no header, sem sessão)
+Route::post('scriptorium/vinculo/callback', [ScriptoriumLinkController::class, 'callback'])
+    ->middleware('throttle:30,1');
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', function (Request $request) {
@@ -91,6 +97,13 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('leitor/{userBook}/capitulos', [ScriptoriumCatalogController::class, 'capitulos']);
         Route::get('leitor/{userBook}/capitulos/{numero}', [ScriptoriumCatalogController::class, 'capitulo'])
             ->whereNumber('numero');
+        Route::post('vinculo/codigo', [ScriptoriumLinkController::class, 'gerarCodigo']);
+        Route::get('vinculo/estado', [ScriptoriumLinkController::class, 'estado']);
+        Route::delete('vinculo', [ScriptoriumLinkController::class, 'desvincular']);
+        Route::post('leitor/{userBook}/progresso', [ScriptoriumLinkController::class, 'progresso']);
+        Route::post('leitor/{userBook}/comentarios', [ScriptoriumLinkController::class, 'comentar']);
+        Route::post('leitor/{userBook}/avaliacao', [ScriptoriumLinkController::class, 'avaliar']);
+        Route::post('ai/capitulo/{userBook}', [ChapterAiController::class, 'chat']);
     });
 
     Route::get('achievements', [AchievementController::class, 'index']);

@@ -4,7 +4,7 @@ import Heading from '~/components/Heading.vue';
 import { Button } from '~/components/ui/button';
 import { Separator } from '~/components/ui/separator';
 import { useCurrentUrl } from '~/composables/useCurrentUrl';
-import { Palette, Shield, User } from 'lucide-vue-next';
+import { BookOpen, Palette, Shield, User } from 'lucide-vue-next';
 import type { NavItem } from '~/types';
 
 const sidebarNavItems: NavItem[] = [
@@ -17,6 +17,11 @@ const sidebarNavItems: NavItem[] = [
         title: 'Security',
         href: '/settings/security',
         icon: Shield,
+    },
+    {
+        title: 'Scriptorium',
+        href: '/settings/scriptorium',
+        icon: BookOpen,
     },
     {
         title: 'Appearance',
