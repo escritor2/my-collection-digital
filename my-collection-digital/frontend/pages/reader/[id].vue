@@ -41,6 +41,7 @@ const format = ref<'pdf' | 'epub' | null>(null);
 const position = ref<ReaderPosition>(null);
 const annotations = ref<ReaderAnnotation[]>([]);
 const webReaderLink = ref<string | null>(null);
+const bookSource = ref<string | null>(null);
 
 const theme = ref<'night' | 'sepia' | 'contrast' | 'default'>('night');
 const fontSizePct = ref<number>(110);
@@ -175,6 +176,8 @@ const load = async () => {
         position.value = data?.position ?? null;
         annotations.value = data?.annotations ?? [];
         webReaderLink.value = data?.user_book?.book?.web_reader_link ?? null;
+        bookSource.value = data?.user_book?.book?.source ?? null;
+        if (bookSource.value === 'scriptorium') { format.value = null; return; }
         const existingHighlightColor = annotations.value.find((annotation) => annotation.type === 'highlight' && annotation.color)?.color;
         if (existingHighlightColor === 'yellow' || existingHighlightColor === 'pink' || existingHighlightColor === 'blue' || existingHighlightColor === 'green') {
             highlightColor.value = existingHighlightColor;
@@ -589,6 +592,7 @@ watch(
                     <div v-else-if="error" class="w-full h-full flex items-center justify-center">
                         <p class="text-sm text-red-400">{{ error }}</p>
                     </div>
+                    <ChapterReader v-else-if="bookSource === 'scriptorium'" :user-book-id="userBookId" />
                     <div v-else-if="!fileBlobUrl" class="w-full h-full flex flex-col items-center justify-center space-y-4">
                         <FileText class="w-10 h-10 text-zinc-700" />
                         <p class="text-sm text-zinc-500">Nenhum arquivo enviado ainda.</p>

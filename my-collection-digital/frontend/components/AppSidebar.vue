@@ -32,6 +32,11 @@ const mainNavItems: NavItem[] = [
         icon: Library,
     },
     {
+        title: 'Catálogo do Scriptorium',
+        href: '/catalogo-scriptorium',
+        icon: Library,
+    },
+    {
         title: 'Busca',
         href: '/search',
         icon: Search,
