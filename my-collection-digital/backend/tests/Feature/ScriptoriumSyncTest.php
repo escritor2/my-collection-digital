@@ -42,11 +42,14 @@ class ScriptoriumSyncTest extends TestCase
             'scriptorium.api_key' => 'chave-falsa-de-teste']);
     }
 
+    private array $livrosFake = [];
+
     private function fakeApi(array $livros): void
     {
+        $this->livrosFake = $livros;
         Http::fake([
-            '*/api/acervo/livros' => Http::response(['data' => $livros]),
-            '*/api/acervo/novidades*' => Http::response(['data' => $livros, 'removidos' => []]),
+            '*/api/acervo/livros' => fn () => Http::response(['data' => $this->livrosFake]),
+            '*/api/acervo/novidades*' => fn () => Http::response(['data' => $this->livrosFake, 'removidos' => []]),
         ]);
     }
 
