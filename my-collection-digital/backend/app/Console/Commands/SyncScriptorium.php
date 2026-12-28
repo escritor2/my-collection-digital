@@ -13,6 +13,11 @@ class SyncScriptorium extends Command
 
     public function handle(ScriptoriumSyncService $sync): int
     {
+        if (! config('scriptorium.base_url') || ! config('scriptorium.api_key')) {
+            $this->warn('Integração com o Scriptorium desligada (SCRIPTORIUM_BASE_URL/API_KEY não configurados).');
+
+            return self::SUCCESS;
+        }
         try {
             $report = $sync->sync(full: (bool) $this->option('full'));
         } catch (\Throwable $e) {
