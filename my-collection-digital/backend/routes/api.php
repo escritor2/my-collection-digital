@@ -11,6 +11,7 @@ use App\Http\Controllers\Modules\Reader\ReaderController;
 use App\Http\Controllers\Modules\Reader\ReaderFileController;
 use App\Http\Controllers\Modules\ReadingSession\ReadingSessionController;
 use App\Http\Controllers\Modules\Retention\RetentionController;
+use App\Http\Controllers\Modules\Scriptorium\ChapterAiController;
 use App\Http\Controllers\Modules\Scriptorium\ScriptoriumCatalogController;
 use App\Http\Controllers\Modules\Scriptorium\ScriptoriumLinkController;
 use App\Http\Controllers\Modules\Search\GlobalSearchController;
@@ -102,6 +103,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('leitor/{userBook}/progresso', [ScriptoriumLinkController::class, 'progresso']);
         Route::post('leitor/{userBook}/comentarios', [ScriptoriumLinkController::class, 'comentar']);
         Route::post('leitor/{userBook}/avaliacao', [ScriptoriumLinkController::class, 'avaliar']);
+        Route::post('ai/capitulo/{userBook}', [ChapterAiController::class, 'chat']);
     });
 
     Route::get('achievements', [AchievementController::class, 'index']);

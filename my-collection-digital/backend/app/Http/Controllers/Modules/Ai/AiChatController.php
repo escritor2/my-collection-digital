@@ -34,7 +34,7 @@ class AiChatController extends Controller
             'context.text' => ['nullable', 'string'],
             'context.selected_text' => ['nullable', 'string'],
             'client_position' => ['nullable', 'array'],
-            'client_position.format' => ['nullable', 'in:pdf,epub'],
+            'client_position.format' => ['nullable', 'in:pdf,epub,chapter'],
             'client_position.locator' => ['nullable', 'array'],
             'client_position.percentage' => ['nullable', 'numeric', 'min:0', 'max:100'],
             'history' => ['nullable', 'array'],
